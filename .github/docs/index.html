@@ -340,6 +340,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -430,232 +431,251 @@ window.baseDomain = "https://comphy-lab.org/Jumping-Drops";
                                 
                 
                 <h1 id="jumping-drops">Jumping Drops</h1>
-                <p>Jumping Drops is a Basilisk two-phase drop-impact
-                workflow split into two entry points:</p>
-                <ul>
-                <li><code>simulationCases/jumpingDrops_init.c</code>
-                creates <code>dumpInit</code> from STL geometry in
-                serial.</li>
-                <li><code>simulationCases/jumpingDrops_main.c</code>
-                restores <code>dump</code>/<code>dumpInit</code> and
-                runs the MPI-ready main simulation.</li>
-                </ul>
-                <p>The standardized runtime contract is
-                <code>case.params</code>: shell scripts generate and
-                validate parameter files, and the Basilisk executables
-                read the same file directly at runtime.</p>
-                <h2 id="requirements">Requirements</h2>
-                <ul>
-                <li>Basilisk with <code>qcc</code> available on
-                <code>PATH</code></li>
-                <li>MPI tools (<code>mpicc</code>, <code>mpirun</code>,
-                <code>srun</code>) for parallel main runs</li>
-                <li>A local <code>.project_config</code> file</li>
-                </ul>
-                <p>Setup the local Basilisk path by copying and editing
-                the example if needed:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> .project_config.example .project_config</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .project_config</span></code></pre></div></div>
-                <p>The vendored <code>basilisk/</code> directory is
-                treated as a local dependency and is ignored by git.</p>
-                <h2 id="quick-start">Quick Start</h2>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Full workflow for one case</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./runSimulation.sh</span> default.params</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Initialization only</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">./runSimulation.sh</span> <span class="at">--init-only</span> default.params</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Main phase only with MPI</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="ex">./runSimulation.sh</span> <span class="at">--main-only</span> <span class="at">--mpi</span> <span class="at">--cores</span> 8 default.params</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Deterministic parameter sweep</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ex">./runParameterSweep.sh</span> sweep.params</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect generated sweep cases without running them</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="ex">./runParameterSweep.sh</span> <span class="at">--dry-run</span> sweep.params</span></code></pre></div></div>
-                <h2 id="runtime-parameters">Runtime Parameters</h2>
-                <p>Parameter files use <code>key=value</code> lines with
-                optional <code>#</code> comments.</p>
-                <p>Required single-case keys:</p>
-                <ul>
-                <li><code>CaseNo</code></li>
-                <li><code>Oh</code></li>
-                <li><code>Bo</code></li>
-                <li><code>MAXlevel</code></li>
-                <li><code>tmax</code></li>
-                </ul>
-                <p>The shared parser layers are:</p>
-                <ul>
-                <li><code>src-local/parse_params.sh</code> for shell
-                runners and sweep generation</li>
-                <li><code>src-local/parse_params.h</code> for low-level
-                C parsing</li>
-                <li><code>src-local/params.h</code> for typed C
-                accessors with defaults and warnings</li>
-                </ul>
-                <p><code>runSimulation.sh</code> copies the chosen input
-                file into
-                <code>simulationCases/&lt;CaseNo&gt;/case.params</code>,
-                then runs the compiled executable as:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./jumpingDrops_init</span> case.params</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./jumpingDrops_main</span> case.params</span></code></pre></div></div>
-                <p>Sweep files define:</p>
-                <ul>
-                <li><code>BASE_CONFIG</code></li>
-                <li><code>CASE_START</code></li>
-                <li><code>CASE_END</code></li>
-                <li>one or more <code>SWEEP_*</code> variables</li>
-                </ul>
-                <p><code>runParameterSweep.sh</code> generates one
-                <code>case.params</code> file per combination, enforces
-                exact agreement between the generated combination count
-                and the <code>CASE_START</code>/<code>CASE_END</code>
-                range, and then dispatches each case through
-                <code>runSimulation.sh</code>.</p>
-                <h2 id="hpc-workflow">HPC Workflow</h2>
-                <p><code>runSweepSnellius.sbatch</code> is the main-only
-                HPC runner. The expected workflow is:</p>
-                <ol type="1">
-                <li>Generate <code>dumpInit</code> locally with
-                <code>./runSimulation.sh --init-only ...</code></li>
-                <li>Transfer <code>dumpInit</code> into each
-                <code>simulationCases/&lt;CaseNo&gt;/</code> directory
-                on HPC</li>
-                <li>Submit <code>runSweepSnellius.sbatch</code></li>
-                </ol>
-                <p>On Snellius, the batch script delegates to the shared
-                root sweep runner in main-only MPI mode:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> runParameterSweep.sh <span class="at">--skip-init</span> <span class="at">--mpi</span> <span class="at">--cores</span> <span class="st">&quot;</span><span class="va">${SLURM_NTASKS}</span><span class="st">&quot;</span> sweep.params</span></code></pre></div></div>
-                <p>It sets <code>MPI_LAUNCHER=srun</code> and
-                <code>MPI_LAUNCHER_NFLAG=-n</code> so the shared
-                <code>runSimulation.sh</code> runner launches the main
-                executable with <code>srun</code> instead of duplicating
-                a separate HPC-only execution path.</p>
-                <h2 id="repository-structure">Repository Structure</h2>
-                <div class="repository-structure">
-                <ul>
-                <li><strong><a href=".github">.github/</a></strong> - -
-                documentation site assets, build scripts, and
-                workflows</li>
-                <li><strong><a
-                href=".project_config.example.html">.project_config.example</a></strong>
-                - - example Basilisk environment configuration</li>
-                <li><strong><a
-                href="AGENTS.md.html">AGENTS.md</a></strong> - -
-                authoritative project instructions for coding
-                agents</li>
-                <li><strong><a
-                href="README.md.html">README.md</a></strong> - - project
-                overview and workflow documentation</li>
-                <li><strong><a
-                href="default.params.html">default.params</a></strong> -
-                - example single-case runtime parameters</li>
-                <li><strong><a
-                href="runParameterSweep.sh.html">runParameterSweep.sh</a></strong>
-                - - deterministic sweep generator and dispatcher</li>
-                <li><strong><a
-                href="runSimulation.sh.html">runSimulation.sh</a></strong>
-                - - single-case compile/run entry point</li>
-                <li><strong><a
-                href="runSweepSnellius.sbatch.html">runSweepSnellius.sbatch</a></strong>
-                - - Snellius wrapper around the shared MPI main-phase
-                sweep runner</li>
-                <li><strong><a
-                href="simulationCases">simulationCases/</a></strong> - -
-                Basilisk entry points and preserved legacy sources
-                <ul>
-                <li><strong><a
-                href="simulationCases/JumpingDrops_Snellius_legacy.c.html">JumpingDrops_Snellius_legacy.c</a></strong>
-                - - preserved legacy HPC variant</li>
-                <li><strong><a
-                href="simulationCases/JumpingDrops_legacy.c.html">JumpingDrops_legacy.c</a></strong>
-                - - preserved monolithic legacy source</li>
-                <li><strong><a
-                href="simulationCases/jumpingDrops_init.c.html">jumpingDrops_init.c</a></strong>
-                - - STL-to-dumpInit initialization phase</li>
-                <li><strong><a
-                href="simulationCases/jumpingDrops_main.c.html">jumpingDrops_main.c</a></strong>
-                - - MPI-compatible main simulation phase</li>
-                </ul></li>
-                <li><strong><a href="src-local">src-local/</a></strong>
-                - - shared headers and parameter parsing helpers
-                <ul>
-                <li><strong><a
-                href="src-local/jumpingDrops_common.h.html">jumpingDrops_common.h</a></strong>
-                - - shared Basilisk constants, AMR logic, and
-                events</li>
-                <li><strong><a
-                href="src-local/params.h.html">params.h</a></strong> - -
-                typed runtime accessors for C entry points</li>
-                <li><strong><a
-                href="src-local/parse_params.h.html">parse_params.h</a></strong>
-                - - low-level C parser for key=value files</li>
-                <li><strong><a
-                href="src-local/parse_params.sh.html">parse_params.sh</a></strong>
-                - - shared shell parser/update helpers</li>
-                </ul></li>
-                <li><strong><a
-                href="sweep.params.html">sweep.params</a></strong> - -
-                example sweep definition</li>
-                </ul>
-                </div>
-                <p>At runtime, new case directories are created under
-                <code>simulationCases/&lt;CaseNo&gt;/</code>. These
-                directories typically contain <code>case.params</code>,
-                <code>dumpInit</code>, <code>dump</code>,
-                <code>log</code>, and
-                <code>intermediate/snapshot-*</code> outputs.</p>
-                <h2 id="notes">Notes</h2>
-                <ul>
-                <li>STL geometry is only used in the initialization
-                phase; do not enable MPI there.</li>
-                <li>The main phase restores from <code>dump</code>, so
-                <code>dumpInit</code> is copied to <code>dump</code>
-                after a fresh init run.</li>
-                <li><code>CLAUDE.md</code> is intentionally a one-line
-                pointer to <code>AGENTS.md</code> and is ignored by
-                git.</li>
-                </ul>
-                <h2 id="generated-documentation">Generated
-                Documentation</h2>
-                <h3 id="root-directory">Root Directory</h3>
-                <ul>
-                <li><a
-                href="default.params.html">default.params</a></li>
-                <li><a
-                href="runParameterSweep.sh.html">runParameterSweep.sh</a></li>
-                <li><a
-                href="runSimulation.sh.html">runSimulation.sh</a></li>
-                <li><a
-                href="runSweepSnellius.sbatch.html">runSweepSnellius.sbatch</a></li>
-                <li><a href="sweep.params.html">sweep.params</a></li>
-                </ul>
-                <h3 id="simulationcases">simulationCases</h3>
-                <ul>
-                <li><a
-                href="simulationCases/JumpingDrops_Snellius_legacy.c.html">simulationCases/JumpingDrops_Snellius_legacy.c</a></li>
-                <li><a
-                href="simulationCases/JumpingDrops_legacy.c.html">simulationCases/JumpingDrops_legacy.c</a></li>
-                <li><a
-                href="simulationCases/jumpingDrops_init.c.html">simulationCases/jumpingDrops_init.c</a></li>
-                <li><a
-                href="simulationCases/jumpingDrops_main.c.html">simulationCases/jumpingDrops_main.c</a></li>
-                </ul>
-                <h3 id="src-local">src-local</h3>
-                <ul>
-                <li><a
-                href="src-local/jumpingDrops_common.h.html">src-local/jumpingDrops_common.h</a></li>
-                <li><a
-                href="src-local/params.h.html">src-local/params.h</a></li>
-                <li><a
-                href="src-local/parse_params.h.html">src-local/parse_params.h</a></li>
-                <li><a
-                href="src-local/parse_params.sh.html">src-local/parse_params.sh</a></li>
-                </ul>
+<p>Jumping Drops is a Basilisk two-phase drop-impact workflow split into
+two entry points:</p>
+<ul>
+<li><code>simulationCases/jumpingDrops_init.c</code> creates
+<code>dumpInit</code> from STL geometry in serial.</li>
+<li><code>simulationCases/jumpingDrops_main.c</code> restores
+<code>dump</code>/<code>dumpInit</code> and runs the MPI-ready main
+simulation.</li>
+</ul>
+<p>The standardized runtime contract is <code>case.params</code>: shell
+scripts generate and validate parameter files, and the Basilisk
+executables read the same file directly at runtime.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>Basilisk with <code>qcc</code> available on <code>PATH</code></li>
+<li>MPI tools (<code>mpicc</code>, <code>mpirun</code>, and
+<code>srun</code>) for parallel main runs and distributed 3D
+rendering</li>
+<li>A local <code>.project_config</code> file</li>
+</ul>
+<p>Setup the local Basilisk path by copying and editing the example if
+needed:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">cp</span> .project_config.example .project_config</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="bu">source</span> .project_config</span></code></pre></div></div>
+<p>The vendored <code>basilisk/</code> directory is treated as a local
+dependency and is ignored by git.</p>
+<h2 id="quick-start">Quick Start</h2>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Full workflow for one case</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runSimulation.sh</span> default.params</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Initialization only</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runSimulation.sh</span> <span class="at">--init-only</span> default.params</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Main phase only with MPI</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runSimulation.sh</span> <span class="at">--main-only</span> <span class="at">--mpi</span> <span class="at">--cores</span> 8 default.params</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Deterministic parameter sweep</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runParameterSweep.sh</span> sweep.params</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Inspect generated sweep cases without running them</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runParameterSweep.sh</span> <span class="at">--dry-run</span> sweep.params</span></code></pre></div></div>
+<h2 id="runtime-parameters">Runtime Parameters</h2>
+<p>Parameter files use <code>key=value</code> lines with optional
+<code>#</code> comments.</p>
+<p>Required single-case keys:</p>
+<ul>
+<li><code>CaseNo</code></li>
+<li><code>Oh</code></li>
+<li><code>Bo</code></li>
+<li><code>MAXlevel</code></li>
+<li><code>tmax</code></li>
+</ul>
+<p>The shared parser layers are:</p>
+<ul>
+<li><code>src-local/parse_params.sh</code> for shell runners and sweep
+generation</li>
+<li><code>src-local/parse_params.h</code> for low-level C parsing</li>
+<li><code>src-local/params.h</code> for typed C accessors with defaults
+and warnings</li>
+</ul>
+<p><code>runSimulation.sh</code> copies the chosen input file into
+<code>simulationCases/&lt;CaseNo&gt;/case.params</code>, then runs the
+compiled executable as:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./jumpingDrops_init</span> case.params</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./jumpingDrops_main</span> case.params</span></code></pre></div></div>
+<p>Sweep files define:</p>
+<ul>
+<li><code>BASE_CONFIG</code></li>
+<li><code>CASE_START</code></li>
+<li><code>CASE_END</code></li>
+<li>one or more <code>SWEEP_*</code> variables</li>
+</ul>
+<p><code>runParameterSweep.sh</code> generates one
+<code>case.params</code> file per combination, enforces exact agreement
+between the generated combination count and the
+<code>CASE_START</code>/<code>CASE_END</code> range, and then dispatches
+each case through <code>runSimulation.sh</code>.</p>
+<h2 id="hpc-workflow">HPC Workflow</h2>
+<p><code>runSweepSnellius.sbatch</code> is the main-only HPC runner. The
+expected workflow is:</p>
+<ol type="1">
+<li>Generate <code>dumpInit</code> locally with
+<code>./runSimulation.sh --init-only ...</code></li>
+<li>Transfer <code>dumpInit</code> into each
+<code>simulationCases/&lt;CaseNo&gt;/</code> directory on HPC</li>
+<li>Submit <code>runSweepSnellius.sbatch</code></li>
+</ol>
+<p>On Snellius, the batch script delegates to the shared root sweep
+runner in main-only MPI mode:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">bash</span> runParameterSweep.sh <span class="at">--skip-init</span> <span class="at">--mpi</span> <span class="at">--cores</span> <span class="st">"</span><span class="va">${SLURM_NTASKS}</span><span class="st">"</span> sweep.params</span></code></pre></div></div>
+<p>It sets <code>MPI_LAUNCHER=srun</code> and
+<code>MPI_LAUNCHER_NFLAG=-n</code> so the shared
+<code>runSimulation.sh</code> runner launches the main executable with
+<code>srun</code> instead of duplicating a separate HPC-only execution
+path.</p>
+<p>For individually scheduled 3D production cases, stage
+<code>sweep_cases/case_&lt;CaseNo&gt;.params</code> and
+<code>simulationCases/&lt;CaseNo&gt;/dumpInit</code>, then submit the
+same runner with a case identifier:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">sbatch</span> <span class="at">--job-name</span><span class="op">=</span>jd1020 <span class="at">--export</span><span class="op">=</span>ALL,CASE_NO=1020 runCaseSnellius.sbatch</span></code></pre></div></div>
+<p>The matched ultra-low-Oh take-off-energy campaigns use
+<code>ultralow-oh.params</code> at <code>MAXlevel=9</code> and
+<code>ultralow-oh-ml10.params</code> at <code>MAXlevel=10</code>.</p>
+<h2 id="post-processing">Post-processing</h2>
+<p><code>postProcess/</code> holds the rendering and energy-diagnostic
+pipelines for the <code>intermediate/snapshot-*</code> outputs. Compile
+the Basilisk tools, then drive them across snapshots from a case
+directory:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="bu">source</span> .project_config</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="bu">cd</span> postProcess</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">qcc</span> <span class="at">-O2</span> <span class="at">-Wall</span> <span class="at">-disable-dimensions</span> getEnergy.c <span class="at">-o</span> getEnergy <span class="at">-lm</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="va">CC99</span><span class="op">=</span><span class="st">'mpicc -std=c99 -D_GNU_SOURCE=1'</span> <span class="dt">\</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="ex">qcc</span> <span class="at">-O2</span> <span class="at">-Wall</span> <span class="at">-D_MPI</span><span class="op">=</span>1 <span class="at">-disable-dimensions</span> getView3D_v3.c <span class="dt">\</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="at">-o</span> getView3D_v3 <span class="at">-L</span><span class="st">"</span><span class="va">$BASILISK</span><span class="st">/gl"</span> <span class="at">-lglutils</span> <span class="at">-lfb_tiny</span> <span class="at">-lm</span></span></code></pre></div></div>
+<p><code>run_energy.py</code> + <code>energy_budget.py</code> produce
+the energy budget; <code>render_frames_mpi.py</code> +
+<code>ffmpeg</code> produce the parallel MPI video. The serial
+<code>getView3D_v2.c</code> and <code>render_frames.py</code> remain
+available as a regression reference. See
+<code>postProcess/README.md</code> for the MPI rank and memory
+workflow.</p>
+<h2 id="repository-structure">Repository Structure</h2>
+<div class="repository-structure">
+<ul>
+<li><strong><a href=".github" rel="noopener noreferrer">.github/</a></strong> - - documentation
+site assets, build scripts, and workflows</li>
+<li><strong><a href=".project_config.example.html" rel="noopener noreferrer">.project_config.example</a></strong>
+- - example Basilisk environment configuration</li>
+<li><strong><a href="AGENTS.md.html" rel="noopener noreferrer">AGENTS.md</a></strong> - -
+authoritative project instructions for coding agents</li>
+<li><strong><a href="README.md.html" rel="noopener noreferrer">README.md</a></strong> - - project
+overview and workflow documentation</li>
+<li><strong><a href="default.params.html" rel="noopener noreferrer">default.params</a></strong> -
+- example single-case runtime parameters</li>
+<li><strong><a href="runParameterSweep.sh.html" rel="noopener noreferrer">runParameterSweep.sh</a></strong> - -
+deterministic sweep generator and dispatcher</li>
+<li><strong><a href="runSimulation.sh.html" rel="noopener noreferrer">runSimulation.sh</a></strong> - -
+single-case compile/run entry point</li>
+<li><strong><a href="runSweepSnellius.sbatch.html" rel="noopener noreferrer">runSweepSnellius.sbatch</a></strong>
+- - Snellius wrapper around the shared MPI main-phase sweep runner</li>
+<li><strong><a href="simulationCases" rel="noopener noreferrer">simulationCases/</a></strong> - -
+Basilisk entry points and preserved legacy sources
+<ul>
+<li><strong><a href="simulationCases/JumpingDrops_Snellius_legacy.c.html" rel="noopener noreferrer">JumpingDrops_Snellius_legacy.c</a></strong>
+- - preserved legacy HPC variant</li>
+<li><strong><a href="simulationCases/JumpingDrops_legacy.c.html" rel="noopener noreferrer">JumpingDrops_legacy.c</a></strong>
+- - preserved monolithic legacy source</li>
+<li><strong><a href="simulationCases/jumpingDrops_init.c.html" rel="noopener noreferrer">jumpingDrops_init.c</a></strong>
+- - STL-to-dumpInit initialization phase</li>
+<li><strong><a href="simulationCases/jumpingDrops_main.c.html" rel="noopener noreferrer">jumpingDrops_main.c</a></strong>
+- - MPI-compatible main simulation phase</li>
+</ul></li>
+<li><strong><a href="postProcess" rel="noopener noreferrer">postProcess/</a></strong> - -
+rendering and energy diagnostics for saved snapshots
+<ul>
+<li><strong><a href="postProcess/getView3D_v2.c.html" rel="noopener noreferrer">getView3D_v2.c</a></strong> - -
+serial reference renderer</li>
+<li><strong><a href="postProcess/getView3D_v3.c.html" rel="noopener noreferrer">getView3D_v3.c</a></strong> - -
+MPI renderer for one snapshot</li>
+<li><strong><a href="postProcess/render_frames.py.html" rel="noopener noreferrer">render_frames.py</a></strong> -
+- legacy serial-frame driver</li>
+<li><strong><a href="postProcess/render_frames_mpi.py.html" rel="noopener noreferrer">render_frames_mpi.py</a></strong>
+- - MPI renderer with resumable frame lanes</li>
+<li><strong><a href="postProcess/render_frames_mpi.sbatch.html" rel="noopener noreferrer">render_frames_mpi.sbatch</a></strong>
+- - Snellius MPI batch wrapper</li>
+<li><strong><a href="postProcess/getEnergy.c.html" rel="noopener noreferrer">getEnergy.c</a></strong> - - energy
+diagnostics for one snapshot</li>
+<li><strong><a href="postProcess/run_energy.py.html" rel="noopener noreferrer">run_energy.py</a></strong> - - run
+getEnergy over all snapshots, assemble getEnergy.dat</li>
+<li><strong><a href="postProcess/energy_budget.py.html" rel="noopener noreferrer">energy_budget.py</a></strong> -
+- assemble and plot the energy budget</li>
+<li><strong><a href="postProcess/README.md.html" rel="noopener noreferrer">README.md</a></strong>
+- - post-processing usage</li>
+</ul></li>
+<li><strong><a href="src-local" rel="noopener noreferrer">src-local/</a></strong> - - shared
+headers and parameter parsing helpers
+<ul>
+<li><strong><a href="src-local/jumpingDrops_common.h.html" rel="noopener noreferrer">jumpingDrops_common.h</a></strong>
+- - shared Basilisk constants, AMR logic, and events</li>
+<li><strong><a href="src-local/params.h.html" rel="noopener noreferrer">params.h</a></strong> - -
+typed runtime accessors for C entry points</li>
+<li><strong><a href="src-local/parse_params.h.html" rel="noopener noreferrer">parse_params.h</a></strong> - -
+low-level C parser for key=value files</li>
+<li><strong><a href="src-local/parse_params.sh.html" rel="noopener noreferrer">parse_params.sh</a></strong> - -
+shared shell parser/update helpers</li>
+</ul></li>
+<li><strong><a href="sweep.params.html" rel="noopener noreferrer">sweep.params</a></strong> - -
+example sweep definition</li>
+</ul>
+</div>
+<p>At runtime, new case directories are created under
+<code>simulationCases/&lt;CaseNo&gt;/</code>. These directories
+typically contain <code>case.params</code>, <code>dumpInit</code>,
+<code>dump</code>, <code>log</code>, and
+<code>intermediate/snapshot-*</code> outputs.</p>
+<h2 id="notes">Notes</h2>
+<ul>
+<li>STL geometry is only used in the initialization phase; do not enable
+MPI there.</li>
+<li>The main phase restores from <code>dump</code>, so
+<code>dumpInit</code> is copied to <code>dump</code> after a fresh init
+run.</li>
+<li><code>CLAUDE.md</code> is intentionally a one-line pointer to
+<code>AGENTS.md</code> and is ignored by git.</li>
+</ul>
+<h2 id="generated-documentation">Generated Documentation</h2>
+<h3 id="root-directory">Root Directory</h3>
+<ul>
+<li><a href="default.params.html" rel="noopener noreferrer">default.params</a></li>
+<li><a href="runCaseSnellius.sbatch.html" rel="noopener noreferrer">runCaseSnellius.sbatch</a></li>
+<li><a href="runParameterSweep.sh.html" rel="noopener noreferrer">runParameterSweep.sh</a></li>
+<li><a href="runSimulation.sh.html" rel="noopener noreferrer">runSimulation.sh</a></li>
+<li><a href="runSweepSnellius.sbatch.html" rel="noopener noreferrer">runSweepSnellius.sbatch</a></li>
+<li><a href="sweep.params.html" rel="noopener noreferrer">sweep.params</a></li>
+<li><a href="ultralow-oh-default.params.html" rel="noopener noreferrer">ultralow-oh-default.params</a></li>
+<li><a href="ultralow-oh-ml10-default.params.html" rel="noopener noreferrer">ultralow-oh-ml10-default.params</a></li>
+<li><a href="ultralow-oh-ml10.params.html" rel="noopener noreferrer">ultralow-oh-ml10.params</a></li>
+<li><a href="ultralow-oh.params.html" rel="noopener noreferrer">ultralow-oh.params</a></li>
+</ul>
+<h3 id="postprocess">postProcess</h3>
+<ul>
+<li><a href="postProcess/energy_budget.py.html" rel="noopener noreferrer">postProcess/energy_budget.py</a></li>
+<li><a href="postProcess/getEnergy.c.html" rel="noopener noreferrer">postProcess/getEnergy.c</a></li>
+<li><a href="postProcess/getView3D_v2.c.html" rel="noopener noreferrer">postProcess/getView3D_v2.c</a></li>
+<li><a href="postProcess/getView3D_v3.c.html" rel="noopener noreferrer">postProcess/getView3D_v3.c</a></li>
+<li><a href="postProcess/render_frames.py.html" rel="noopener noreferrer">postProcess/render_frames.py</a></li>
+<li><a href="postProcess/render_frames_mpi.py.html" rel="noopener noreferrer">postProcess/render_frames_mpi.py</a></li>
+<li><a href="postProcess/render_frames_mpi.sbatch.html" rel="noopener noreferrer">postProcess/render_frames_mpi.sbatch</a></li>
+<li><a href="postProcess/run_energy.py.html" rel="noopener noreferrer">postProcess/run_energy.py</a></li>
+<li><a href="postProcess/run_energy_mpi.py.html" rel="noopener noreferrer">postProcess/run_energy_mpi.py</a></li>
+<li><a href="postProcess/run_energy_mpi.sbatch.html" rel="noopener noreferrer">postProcess/run_energy_mpi.sbatch</a></li>
+</ul>
+<h3 id="simulationcases">simulationCases</h3>
+<ul>
+<li><a href="simulationCases/jumpingDrops_init.c.html" rel="noopener noreferrer">simulationCases/jumpingDrops_init.c</a></li>
+<li><a href="simulationCases/jumpingDrops_main.c.html" rel="noopener noreferrer">simulationCases/jumpingDrops_main.c</a></li>
+</ul>
+<h3 id="src-local">src-local</h3>
+<ul>
+<li><a href="src-local/jumpingDrops_common.h.html" rel="noopener noreferrer">src-local/jumpingDrops_common.h</a></li>
+<li><a href="src-local/params.h.html" rel="noopener noreferrer">src-local/params.h</a></li>
+<li><a href="src-local/parse_params.h.html" rel="noopener noreferrer">src-local/parse_params.h</a></li>
+<li><a href="src-local/parse_params.sh.html" rel="noopener noreferrer">src-local/parse_params.sh</a></li>
+</ul>
+
             </div>
         </main>
 

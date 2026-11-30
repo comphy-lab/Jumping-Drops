@@ -11,6 +11,61 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://comphy-lab.org/Jumping-Drops/postProcess/energy_budget.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Jumping-Drops/postProcess/getEnergy.c.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Jumping-Drops/postProcess/getView3D_v2.c.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Jumping-Drops/postProcess/getView3D_v3.c.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Jumping-Drops/postProcess/render_frames.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Jumping-Drops/postProcess/render_frames_mpi.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Jumping-Drops/postProcess/render_frames_mpi.sbatch.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Jumping-Drops/postProcess/run_energy.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Jumping-Drops/postProcess/run_energy_mpi.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Jumping-Drops/postProcess/run_energy_mpi.sbatch.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Jumping-Drops/runCaseSnellius.sbatch.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://comphy-lab.org/Jumping-Drops/runParameterSweep.sh.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -22,16 +77,6 @@
   </url>
   <url>
     <loc>https://comphy-lab.org/Jumping-Drops/runSweepSnellius.sbatch.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://comphy-lab.org/Jumping-Drops/simulationCases/JumpingDrops_Snellius_legacy.c.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://comphy-lab.org/Jumping-Drops/simulationCases/JumpingDrops_legacy.c.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -67,6 +112,26 @@
   </url>
   <url>
     <loc>https://comphy-lab.org/Jumping-Drops/sweep.params.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Jumping-Drops/ultralow-oh-default.params.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Jumping-Drops/ultralow-oh-ml10-default.params.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Jumping-Drops/ultralow-oh-ml10.params.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Jumping-Drops/ultralow-oh.params.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

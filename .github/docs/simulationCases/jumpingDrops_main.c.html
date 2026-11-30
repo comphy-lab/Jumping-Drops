@@ -59,20 +59,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -82,13 +82,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -96,7 +96,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -105,36 +105,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -147,7 +147,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -156,12 +156,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -172,7 +172,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>simulationCases/jumpingDrops_main.c | Jumping Drops</title>
-
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -182,19 +182,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -205,7 +205,7 @@
   <meta name="description" content="Runs the full drop dynamics simulation from the initial condition created by the initialization phase. This version is MPI-compatible for parallel execution.">
   <meta name="author" content="CoMPhy Lab">
   <meta name="robots" content="index, follow">
-  <meta name="keywords" content="_mpi, jumpingdrops, jumpingdrops_common.h, main, params.h">
+  <meta name="keywords" content="_mpi, jumpingdrops, jumpingdrops_common.h, main, no_reduced_gravity, params.h, reduced.h">
   <meta name="msapplication-TileColor" content="#da532c">
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-title" content="CoMPhy Lab">
@@ -258,7 +258,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -266,21 +266,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -307,11 +307,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -332,7 +332,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -340,6 +340,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -423,139 +424,143 @@ window.baseDomain = "https://comphy-lab.org/Jumping-Drops";
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">simulationCases/jumpingDrops_main.c</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
                     <a href="https://github.com/comphy-lab/Jumping-Drops/raw/main/simulationCases/jumpingDrops_main.c" class="raw-file-button" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
+                
+                <h1 id="jumping-drops---main-simulation-phase">Jumping Drops - Main
+Simulation Phase</h1>
+<p>Runs the full drop dynamics simulation from the initial condition
+created by the initialization phase. This version is MPI-compatible for
+parallel execution.</p>
+<h2 id="usage">Usage</h2>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./jumpingDrops_main</span> <span class="pp">[</span><span class="ss">case.params</span><span class="pp">]</span></span></code></pre></div></div>
+<p>Example (parallel with MPI):</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">mpirun</span> <span class="at">-np</span> 8 ./jumpingDrops_main case.params</span></code></pre></div></div>
+<h2 id="inputs">Inputs</h2>
+<ul>
+<li><code>case.params</code>: runtime parameter file with
+<code>tmax</code>, <code>Oh</code>, <code>Bo</code>, and
+<code>MAXlevel</code></li>
+<li><code>dump</code> or <code>dumpInit</code>: Binary dump file from
+initialization phase (must exist)</li>
+</ul>
+<h2 id="outputs">Outputs</h2>
+<ul>
+<li><code>dump</code>: Current simulation state (overwritten at each
+snapshot)</li>
+<li><code>intermediate/snapshot-*.dump</code>: Periodic snapshots for
+post-processing</li>
+<li><code>log</code>: Time series of kinetic energy and center-of-mass
+velocity</li>
+</ul>
+<h2 id="dependencies">Dependencies</h2>
+<p>This file does <strong>not</strong> include <code>distance.h</code>,
+making it MPI-compatible. Use <code>mpirun</code> or <code>srun</code>
+for parallel execution on HPC systems.</p>
+<h2 id="mpi-configuration">MPI Configuration</h2>
+<p>The <code>MPI_MODE</code> macro is defined before including the
+common header to enable MPI-aware logging (only rank 0 writes to
+files).</p>
+<p>For an explicitly zero-Bond-number restart, compile with
+<code>-DNO_REDUCED_GRAVITY=1</code>. This removes the reduced-gravity
+event while keeping surface tension through <code>tension.h</code>; the
+executable rejects nonzero <code>Bo</code>.</p>
+<h2 id="author">Author</h2>
+<p>Vatsal Sanjay (vatsal.sanjay@comphy-lab.org) CoMPhy Lab, Durham
+University Last updated: 2026-01-30</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#define MPI_MODE</span><span class="dv">51</span><span class="pp"></span><span class="dv">52</span><span class="pp"></span></span></code></pre></div></div>
+<h2 id="common-definitions">Common Definitions</h2>
+<p>Includes shared constants, tolerances, and helper functions.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="../src-local/jumpingDrops_common.h.html" title="Link to local documentation for jumpingDrops_common.h" rel="noopener noreferrer"><span class="im">"jumpingDrops_common.h"</span></a></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#ifndef NO_REDUCED_GRAVITY</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/reduced.h" title="Link to Basilisk source for reduced.h" rel="noopener noreferrer"><span class="im">"reduced.h"</span></a><span class="pp">                  </span><span class="co">// Reduced gravity model (provides coord G)</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#endif</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="../src-local/params.h.html" title="Link to local documentation for params.h" rel="noopener noreferrer"><span class="im">"params.h"</span></a><span class="pp"></span></span></code></pre></div></div>
+<h2 id="global-variable-definitions">Global Variable Definitions</h2>
+<p>Runtime parameters set from command-line arguments.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">double</span> tmax<span class="op">,</span> Oh<span class="op">,</span> Bo<span class="op">;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">int</span> MAXlevel<span class="op">;</span></span></code></pre></div></div>
+<h2 id="main-function">Main Function</h2>
+<p>Loads runtime parameters from <code>case.params</code>, sets fluid
+properties, and starts the main simulation run.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="op">*</span>argv<span class="op">[])</span> <span class="op">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(!</span>params_init_from_argv<span class="op">(</span>argc<span class="op">,</span> argv<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"Usage: </span><span class="sc">%s</span><span class="st"> [case.params]</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> argv<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  tmax <span class="op">=</span> param_double<span class="op">(</span><span class="st">"tmax"</span><span class="op">,</span> <span class="fl">10.0</span><span class="op">);</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  Oh <span class="op">=</span> param_double<span class="op">(</span><span class="st">"Oh"</span><span class="op">,</span> <span class="fl">1e-3</span><span class="op">);</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  Bo <span class="op">=</span> param_double<span class="op">(</span><span class="st">"Bo"</span><span class="op">,</span> <span class="fl">1e-3</span><span class="op">);</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  MAXlevel <span class="op">=</span> param_int<span class="op">(</span><span class="st">"MAXlevel"</span><span class="op">,</span> <span class="dv">10</span><span class="op">);</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#ifdef NO_REDUCED_GRAVITY</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span> <span class="op">(</span>Bo <span class="op">!=</span> <span class="fl">0.</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>ferr<span class="op">,</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="st">"ERROR: NO_REDUCED_GRAVITY requires Bo=0, received Bo=</span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            Bo<span class="op">);</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#endif</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="co">// Initialize grid</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  init_grid <span class="op">(</span><span class="dv">1</span> <span class="op">&lt;&lt;</span> MINlevel<span class="op">);</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  L0 <span class="op">=</span> Ldomain<span class="op">;</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"==============================================</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"Jumping drops - Main Simulation Phase</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"==============================================</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"Parameter file = </span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span> params_source_path<span class="op">());</span></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"tmax = </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> tmax<span class="op">);</span></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"Oh = </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> Oh<span class="op">);</span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"Bo = </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> Bo<span class="op">);</span></span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"MAXlevel = </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> MAXlevel<span class="op">);</span></span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#ifdef _MPI</span></span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"MPI enabled: </span><span class="sc">%d</span><span class="st"> processes</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> npe<span class="op">());</span></span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#endif</span></span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"==============================================</span><span class="sc">\n\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="co">// Set fluid properties</span></span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  rho1 <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span>                         <span class="co">// liquid density (normalized)</span></span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  mu1 <span class="op">=</span> Oh<span class="op">;</span>                           <span class="co">// liquid viscosity</span></span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  rho2 <span class="op">=</span> Rho21<span class="op">;</span>                       <span class="co">// gas density</span></span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  mu2 <span class="op">=</span> Mu21<span class="op">*</span>Oh<span class="op">;</span>                      <span class="co">// gas viscosity; zero in the Euler limit</span></span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  f<span class="op">.</span>sigma <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span>                      <span class="co">// surface tension (normalized)</span></span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#ifndef NO_REDUCED_GRAVITY</span></span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  G<span class="op">.</span>y <span class="op">=</span> <span class="op">-</span>Bo<span class="op">;</span>                          <span class="co">// gravity (CRITICAL FIX: was missing!)</span></span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#endif</span></span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="co">// Create intermediate directory for snapshots</span></span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="dt">char</span> comm<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  sprintf <span class="op">(</span>comm<span class="op">,</span> <span class="st">"mkdir -p intermediate"</span><span class="op">);</span></span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  system<span class="op">(</span>comm<span class="op">);</span></span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="co">// Start simulation</span></span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  run<span class="op">();</span></span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h2 id="initialization-event">Initialization Event</h2>
+<p>Restores simulation state from <code>dump</code> or
+<code>dumpInit</code> file created by the initialization phase. Fails
+with an error message if no dump file is found.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>event init<span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">){</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="cf">if</span><span class="op">(!</span>restore <span class="op">(</span>file <span class="op">=</span> <span class="st">"dump"</span><span class="op">)){</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"ERROR: Cannot restore from dump file</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"Make sure dumpInit exists from initialization phase</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"Run jumpingDrops_init.c first to create initial condition</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"Successfully restored from dump file</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
 
-                <h1 id="jumping-drops---main-simulation-phase">Jumping
-                Drops - Main Simulation Phase</h1>
-                <p>Runs the full drop dynamics simulation from the
-                initial condition created by the initialization phase.
-                This version is MPI-compatible for parallel
-                execution.</p>
-                <h2 id="usage">Usage</h2>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./jumpingDrops_main</span> [case.params]</span></code></pre></div></div>
-                <p>Example (parallel with MPI):</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mpirun</span> <span class="at">-np</span> 8 ./jumpingDrops_main case.params</span></code></pre></div></div>
-                <h2 id="inputs">Inputs</h2>
-                <ul>
-                <li><code>case.params</code>: runtime parameter file
-                with <code>tmax</code>, <code>Oh</code>,
-                <code>Bo</code>, and <code>MAXlevel</code></li>
-                <li><code>dump</code> or <code>dumpInit</code>: Binary
-                dump file from initialization phase (must exist)</li>
-                </ul>
-                <h2 id="outputs">Outputs</h2>
-                <ul>
-                <li><code>dump</code>: Current simulation state
-                (overwritten at each snapshot)</li>
-                <li><code>intermediate/snapshot-*.dump</code>: Periodic
-                snapshots for post-processing</li>
-                <li><code>log</code>: Time series of kinetic energy and
-                center-of-mass velocity</li>
-                </ul>
-                <h2 id="dependencies">Dependencies</h2>
-                <p>This file does <strong>not</strong> include
-                <code>distance.h</code>, making it MPI-compatible. Use
-                <code>mpirun</code> or <code>srun</code> for parallel
-                execution on HPC systems.</p>
-                <h2 id="mpi-configuration">MPI Configuration</h2>
-                <p>The <code>MPI_MODE</code> macro is defined before
-                including the common header to enable MPI-aware logging
-                (only rank 0 writes to files).</p>
-                <h2 id="author">Author</h2>
-                <p>Vatsal Sanjay (vatsal.sanjay@comphy-lab.org)<br />
-                CoMPhy Lab, Durham University<br />
-                Last updated: 2026-01-30</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#define MPI_MODE</span></span></code></pre></div></div>
-                <h2 id="common-definitions">Common Definitions</h2>
-                <p>Includes shared constants, tolerances, and helper
-                functions.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="../src-local/jumpingDrops_common.h.html" title="Link to local documentation for jumpingDrops_common.h"><span class="im">"jumpingDrops_common.h"</span></a></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="../src-local/params.h.html" title="Link to local documentation for params.h"><span class="im">"params.h"</span></a><span class="pp"></span></span></code></pre></div></div>
-                <h2 id="global-variable-definitions">Global Variable
-                Definitions</h2>
-                <p>Runtime parameters set from command-line
-                arguments.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> tmax<span class="op">,</span> Oh<span class="op">,</span> Bo<span class="op">;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> MAXlevel<span class="op">;</span></span></code></pre></div></div>
-                <h2 id="main-function">Main Function</h2>
-                <p>Loads runtime parameters from
-                <code>case.params</code>, sets fluid properties, and
-                starts the main simulation run.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="op">*</span>argv<span class="op">[])</span> <span class="op">{</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(!</span>params_init_from_argv<span class="op">(</span>argc<span class="op">,</span> argv<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;Usage: %s [case.params]</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> argv<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  tmax <span class="op">=</span> param_double<span class="op">(</span><span class="st">&quot;tmax&quot;</span><span class="op">,</span> <span class="fl">10.0</span><span class="op">);</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  Oh <span class="op">=</span> param_double<span class="op">(</span><span class="st">&quot;Oh&quot;</span><span class="op">,</span> <span class="fl">1e-3</span><span class="op">);</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  Bo <span class="op">=</span> param_double<span class="op">(</span><span class="st">&quot;Bo&quot;</span><span class="op">,</span> <span class="fl">1e-3</span><span class="op">);</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  MAXlevel <span class="op">=</span> param_int<span class="op">(</span><span class="st">&quot;MAXlevel&quot;</span><span class="op">,</span> <span class="dv">10</span><span class="op">);</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Initialize grid</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  init_grid <span class="op">(</span><span class="dv">1</span> <span class="op">&lt;&lt;</span> MINlevel<span class="op">);</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  L0 <span class="op">=</span> Ldomain<span class="op">;</span></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;==============================================</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;Jumping drops - Main Simulation Phase</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;==============================================</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;Parameter file = %s</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> params_source_path<span class="op">());</span></span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;tmax = %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> tmax<span class="op">);</span></span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;Oh = %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> Oh<span class="op">);</span></span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;Bo = %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> Bo<span class="op">);</span></span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;MAXlevel = %d</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> MAXlevel<span class="op">);</span></span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a><span class="pp">#ifdef _MPI</span></span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;MPI enabled: %d processes</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> npe<span class="op">());</span></span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="pp">#endif</span></span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;==============================================</span><span class="sc">\n\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Set fluid properties</span></span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>  rho1 <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span>                         <span class="co">// liquid density (normalized)</span></span>
-<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>  mu1 <span class="op">=</span> Oh<span class="op">;</span>                           <span class="co">// liquid viscosity</span></span>
-<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>  rho2 <span class="op">=</span> Rho21<span class="op">;</span>                       <span class="co">// gas density</span></span>
-<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>  mu2 <span class="op">=</span> Mu21<span class="op">*</span>Oh<span class="op">;</span>                      <span class="co">// gas viscosity (consistent with init)</span></span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>  f<span class="op">.</span>sigma <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span>                      <span class="co">// surface tension (normalized)</span></span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>  G<span class="op">.</span>y <span class="op">=</span> <span class="op">-</span>Bo<span class="op">;</span>                          <span class="co">// gravity (CRITICAL FIX: was missing!)</span></span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Create intermediate directory for snapshots</span></span>
-<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>  <span class="dt">char</span> comm<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span>
-<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>  sprintf <span class="op">(</span>comm<span class="op">,</span> <span class="st">&quot;mkdir -p intermediate&quot;</span><span class="op">);</span></span>
-<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>  system<span class="op">(</span>comm<span class="op">);</span></span>
-<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Start simulation</span></span>
-<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>  run<span class="op">();</span></span>
-<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="initialization-event">Initialization Event</h2>
-                <p>Restores simulation state from <code>dump</code> or
-                <code>dumpInit</code> file created by the initialization
-                phase. Fails with an error message if no dump file is
-                found.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>event init<span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">){</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span><span class="op">(!</span>restore <span class="op">(</span>file <span class="op">=</span> <span class="st">&quot;dump&quot;</span><span class="op">)){</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;ERROR: Cannot restore from dump file</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;Make sure dumpInit exists from initialization phase</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;Run jumpingDrops_init.c first to create initial condition</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;Successfully restored from dump file</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
             </div>
         </main>
 

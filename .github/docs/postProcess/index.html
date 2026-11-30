@@ -59,20 +59,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -82,13 +82,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -96,7 +96,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -105,36 +105,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -147,7 +147,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -156,12 +156,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -171,8 +171,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
-  <title>simulationCases/JumpingDrops_legacy.c | Jumping Drops</title>
-
+  <title>Post-Processing Tools | Documentation</title>
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -182,19 +182,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -202,10 +202,10 @@
   </style>
 
   <!-- Critical Meta Tags -->
-  <meta name="description" content="u.t[bottom] = dirichlet(0.); u.r[bottom] = dirichlet(0.); f[bottom] = dirichlet(0.); double tmax, Oh, Bo; int MAXlevel; // maximum level int main(int argc, c...">
+  <meta name="description" content="Documentation for the CoMPhy-Lab computational fluid dynamics framework.">
   <meta name="author" content="CoMPhy Lab">
   <meta name="robots" content="index, follow">
-  <meta name="keywords" content="adapt_wavelet_limited_v2.h, distance.h, grid/octree.h, jumpingdrops, legacy, navier-stokes/centered.h, navier-stokes/conserving.h, reduced.h, tension.h, two-phase.h">
+  <meta name="keywords" content="fluid dynamics, CFD, Basilisk, postProcess, documentation">
   <meta name="msapplication-TileColor" content="#da532c">
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-title" content="CoMPhy Lab">
@@ -258,7 +258,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -266,21 +266,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -301,17 +301,17 @@
         link.href = href;
         link.crossOrigin = 'anonymous';
         link.onerror = (e) => {
-          console.error(`Failed to load stylesheet: `, e);
+          console.error(`Failed to load stylesheet: ${href}`, e);
           console.log('Trying alternative Font Awesome source...');
         };
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -332,7 +332,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -342,12 +342,6 @@
   </script>
 </head>
 <body id="top">
-<script>
-window.repoName = "Jumping-Drops";
-window.githubOrg = "comphy-lab";
-window.baseDomain = "https://comphy-lab.org/Jumping-Drops";
-</script>
-
 
     <!-- Preloader with theme variables applied -->
     <div id="preloader">
@@ -423,93 +417,67 @@ window.baseDomain = "https://comphy-lab.org/Jumping-Drops";
 
         <!-- Main content -->
         <main class="content">
+            
 
             <div class="page-content">
+<h1>Post-Processing Tools</h1>
 
-                                <h1 class="page-title">simulationCases/JumpingDrops_legacy.c</h1>
+<div class="documentation-section">
+<table class="documentation-files">
+<tr>
+  <td class="file-icon"><span class="file-python"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="energy_budget.py.html" class="doc-link-button">energy_budget.py</a></td>
+  <td class="file-desc">Documentation for energy budget in the CoMPhy Lab computational fluid dynamics framework.</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-c"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="getEnergy.c.html" class="doc-link-button">getEnergy.c</a></td>
+  <td class="file-desc">Author: Vatsal Sanjay (vatsal.sanjay@comphy-lab.org), CoMPhy Lab. Restores one intermediate/snapshot- dump and writes...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-c"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="getView3D_v2.c.html" class="doc-link-button">getView3D_v2.c</a></td>
+  <td class="file-desc">Authors: Saumili Jana, Vatsal Sanjay (CoMPhy Lab). Restores one intermediate/snapshot- dump and renders the drop inte...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-c"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="getView3D_v3.c.html" class="doc-link-button">getView3D_v3.c</a></td>
+  <td class="file-desc">Authors: Saumili Jana, Vatsal Sanjay (CoMPhy Lab). Restores one intermediate/snapshot- dump on a distributed octree a...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-python"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="render_frames.py.html" class="doc-link-button">render_frames.py</a></td>
+  <td class="file-desc">Documentation for render frames in the CoMPhy Lab computational fluid dynamics framework.</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-python"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="render_frames_mpi.py.html" class="doc-link-button">render_frames_mpi.py</a></td>
+  <td class="file-desc">Documentation for render frames mpi in the CoMPhy Lab computational fluid dynamics framework.</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-other"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="render_frames_mpi.sbatch.html" class="doc-link-button">render_frames_mpi.sbatch</a></td>
+  <td class="file-desc">set -euo pipefail : &#x27;\${CASEID:?submit with --export=ALL,CASEID=}&#x27; : &#x27;\${ROOT:?submit with --export=ALL,ROOT=,CASEID=...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-python"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="run_energy.py.html" class="doc-link-button">run_energy.py</a></td>
+  <td class="file-desc">Documentation for run energy in the CoMPhy Lab computational fluid dynamics framework.</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-python"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="run_energy_mpi.py.html" class="doc-link-button">run_energy_mpi.py</a></td>
+  <td class="file-desc">submitjobs = sorted( jobs, key=lambda job: (0 if job.lane.label == &#x27;large&#x27; else 1, snapshottime(job.snapshot) or 0.0)...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-other"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="run_energy_mpi.sbatch.html" class="doc-link-button">run_energy_mpi.sbatch</a></td>
+  <td class="file-desc">set -euo pipefail : &#x27;\${CASEID:?submit with --export=ALL,CASEID=}&#x27; : &#x27;\${ROOT:?submit with --export=ALL,ROOT=,CASEID=...</td>
+</tr>
+</table>
+</div>
 
-
-                                <div class="raw-file-button-container">
-                    <a href="https://github.com/comphy-lab/Jumping-Drops/raw/main/simulationCases/JumpingDrops_legacy.c" class="raw-file-button" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-github"></i> See raw file
-                    </a>
-                </div>
-
-                <p>/* Title: Jumping Drops # Author: Vatsal Sanjay #
-                vatsalsanjay@gmail.com # Physics of Fluids</p>
-                <p>#include “grid/octree.h” #include
-                “navier-stokes/centered.h” #define FILTERED #include
-                “two-phase.h” #include “navier-stokes/conserving.h”
-                #include “tension.h” #include “distance.h” #include
-                “adapt_wavelet_limited_v2.h” #include “reduced.h”
-                #define MINlevel 2 // maximum level #define tsnap (1e-2)
-                #define tsnap2 (1e-4) // Error tolerances #define fErr
-                (1e-3) // error tolerance in VOF #define KErr (1e-4) //
-                error tolerance in KAPPA #define VelErr (1e-2) // error
-                tolerances in velocity #define Mu21 (1.00e-3) #define
-                Rho21 (1.00e-3) // domain #define Ldomain 4 // Dimension
-                of the domain // boundary conditions u.t[bottom] =
-                dirichlet(0.); u.r[bottom] = dirichlet(0.); f[bottom] =
-                dirichlet(0.); double tmax, Oh, Bo; int MAXlevel; //
-                maximum level int main(int argc, char <em>argv[]) { tmax
-                = tsnap; Oh = atof(argv[2]); //
-                &lt;0.001/sqrt(1000</em>0.072<em>0.001)&gt; Bo =
-                atof(argv[3]); // &lt;0.001/(1000</em>9.81<em>0.072)&gt;
-                MAXlevel = atoi(argv[4]); init_grid (1 &lt;&lt;
-                MINlevel); L0=Ldomain; fprintf(ferr, “tmax = %g. Oh =
-                %g”,tmax, Oh); rho1 = 1.0; mu1 = Oh; rho2 = Rho21; mu2 =
-                1e-5; //Mu21</em>Oh; f.sigma = 1.0; G.y = -Bo; char
-                comm[80]; sprintf (comm, “mkdir -p intermediate”);
-                system(comm); run(); } int refRegion(double x, double y,
-                double z){ return (y &lt; 1.5 &amp;&amp; x &lt; 1.5
-                &amp;&amp; z &lt; 1e-2) ? MAXlevel+1: // close to
-                coalescence plane (y &lt; -0.999 &amp;&amp; x &lt; 1.5
-                &amp;&amp; z &lt; 2.5)? MAXlevel+1: // close to the
-                substrate (y &lt; 1.5 &amp;&amp; x &lt; 2e0 &amp;&amp; z
-                &lt; 3e0)? MAXlevel: // inside the drop MAXlevel-1; //
-                everywhere else } event init(t = 0){ if(!restore (file =
-                “dump”)){ char filename[60];
-                sprintf(filename,“InitialCondition.stl”); FILE * fp =
-                fopen (filename, “r”); if (fp == NULL){ fprintf(ferr,
-                “There is no file named %s”, filename); return 1; }
-                coord * p = input_stl (fp); fclose (fp); coord min, max;
-                bounding_box (p, &amp;min, &amp;max); fprintf(ferr,
-                “xmin %g xmax %g%g ymax %g%g zmax %g”, min.x, max.x,
-                min.y, max.y, min.z, max.z); fprintf(ferr, “x0 = %g, y0
-                = %g, z0 = %g”, 0., - 1 - L0/pow(2,MAXlevel),
-                (min.z+max.z)/2.); origin (0., - 1 - L0/pow(2,MAXlevel),
-                (min.z+max.z)/2.); scalar d[]; distance (d, p); while
-                (adapt_wavelet_limited ((scalar <em>){f, d},
-                (double[]){1e-6, 1e-6</em>L0}, refRegion,
-                minlevel=MINlevel).nf); vertex scalar phi[];
-                foreach_vertex(){ phi[] = (d[] + d[-1] + d[0,-1] +
-                d[-1,-1] + d[0,0,-1] + d[-1,0,-1] + d[0,-1,-1] +
-                d[-1,-1,-1])/8.; } fractions (phi, f); foreach () {
-                foreach_dimension(){ u.x[] = 0.0; } } dump (file =
-                “dumpInit”); fprintf(ferr, “Done with initial
-                condition!”); // return 1; } } event adapt(i++) { scalar
-                KAPPA[]; curvature(f, KAPPA); adapt_wavelet_limited
-                ((scalar <em>){f, KAPPA, u.x, u.y, u.z},
-                (double[]){fErr, KErr, VelErr, VelErr, VelErr},
-                refRegion, minlevel=MINlevel); } // Outputs event
-                writingFiles (t = 0; t += tsnap; t &lt;= tmax+tsnap) {
-                dump (file = “dump”); char nameOut[80]; sprintf
-                (nameOut, “intermediate/snapshot-%5.4f”, t); dump (file
-                = nameOut); } event logWriting (t = 0; t += tsnap2; t
-                &lt;= tmax+tsnap) { double ke = 0., wt = 0., Vcm = 0.;
-                foreach (reduction(+:ke), reduction(+:Vcm),
-                reduction(+:wt)){ ke += 0.5</em>(sq(u.x[]) + sq(u.y[]) +
-                sq(u.z[]))<em>clamp(f[], 0., 1.)</em>cube(Delta); Vcm +=
-                clamp(f[], 0., 1.)<em>u.y[]</em>cube(Delta); wt +=
-                clamp(f[], 0., 1.)<em>cube(Delta); } Vcm /= wt; static
-                FILE </em> fp; if (i == 0) { fprintf (ferr, “i dt t ke
-                Vcm”); fp = fopen (“log”, “w”); fprintf (fp, “i dt t ke
-                Vcm”); fprintf (fp, “%d %g %g %g %g”, i, dt, t, ke,
-                Vcm); fclose(fp); } else { fp = fopen (“log”, “a”);
-                fprintf (fp, “%d %g %g %g %g”, i, dt, t, ke, Vcm);
-                fclose(fp); } fprintf (ferr, “%d %g %g %g %g”, i, dt, t,
-                ke, Vcm); }</p>
-            </div>
+</div>
         </main>
 
         <footer class="site-footer">
@@ -550,8 +518,8 @@ window.baseDomain = "https://comphy-lab.org/Jumping-Drops";
               <a href="https://bsky.app/profile/comphy-lab.org" target="_blank" rel="noopener noreferrer" aria-label="Bluesky Profile">
                 <i class="fa-brands fa-bluesky" style="font-size: 2.5em; color: white;"></i>
               </a>
-              <a href="https://github.com/comphy-lab/Jumping-Drops/edit/main/simulationCases/JumpingDrops_legacy.c" class="edit-link" aria-label="Edit this page on GitHub">
-                <i class="fa-brands fa-github"></i> Edit this page
+              <a href="https://github.com/comphy-lab/Jumping-Drops" class="edit-link" aria-label="Edit this page on GitHub">
+                <i class="fa-brands fa-github"></i> View repository
               </a>
             </div>
           </footer>
@@ -571,75 +539,5 @@ window.baseDomain = "https://comphy-lab.org/Jumping-Drops";
         </div>
     </div>
 
-
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', function() {
-    // Add copy button to each code block container
-    const codeBlocks = document.querySelectorAll('.code-block-container pre');
-    codeBlocks.forEach(function(codeBlock, index) {
-        // Create button element
-        const button = document.createElement('button');
-        button.className = 'copy-button';
-        button.textContent = 'Copy';
-        button.setAttribute('aria-label', 'Copy code to clipboard');
-        button.setAttribute('data-copy-state', 'copy');
-        
-        // Get the code block container (parent of the pre)
-        const container = codeBlock.parentNode;
-        
-        // Add the button to the container
-        container.appendChild(button);
-        
-        // Set up click event
-        button.addEventListener('click', async function() {
-            const codeText = codeBlock.textContent;
-            
-            try {
-                // Try to use the modern clipboard API first
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    await navigator.clipboard.writeText(codeText);
-                    updateButtonState(button, 'success');
-                } else {
-                    // Fall back to the deprecated execCommand method
-                    const textarea = document.createElement('textarea');
-                    textarea.value = codeText;
-                    textarea.style.position = 'fixed';  // Prevent scrolling to the bottom
-                    document.body.appendChild(textarea);
-                    textarea.select();
-                    
-                    const successful = document.execCommand('copy');
-                    document.body.removeChild(textarea);
-                    
-                    if (successful) {
-                        updateButtonState(button, 'success');
-                    } else {
-                        updateButtonState(button, 'error');
-                    }
-                }
-            } catch (err) {
-                console.error('Copy failed:', err);
-                updateButtonState(button, 'error');
-            }
-        });
-    });
-    
-    // Function to update button state
-    function updateButtonState(button, state) {
-        if (state === 'success') {
-            button.textContent = 'Copied!';
-            button.classList.add('copied');
-        } else if (state === 'error') {
-            button.textContent = 'Error!';
-            button.classList.add('error');
-        }
-        
-        // Reset button state after 2 seconds
-        setTimeout(function() {
-            button.textContent = 'Copy';
-            button.classList.remove('copied', 'error');
-        }, 2000);
-    }
-});
-</script>
-        </body>
+</body>
 </html>
